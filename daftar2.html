@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Harga - DigiMedia Studio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Google: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        
+        /* --- Animasi Background (Blobs) --- */
+        @keyframes float {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+        
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: float 10s infinite ease-in-out;
+            z-index: -1;
+        }
+
+        .blob-1 { background: #1e40af; width: 400px; height: 400px; top: -10%; left: -10%; animation-delay: 0s; }
+        .blob-2 { background: #3b82f6; width: 500px; height: 500px; bottom: -10%; right: -10%; animation-delay: 2s; }
+        .blob-3 { background: #1d4ed8; width: 300px; height: 300px; top: 40%; left: 40%; animation-delay: 4s; }
+
+        /* --- Animasi Muncul Santai --- */
+        @keyframes slideDownFade {
+            0% { opacity: 0; transform: translateY(-40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-down {
+            opacity: 0; 
+            animation: slideDownFade 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; 
+        }
+
+        /* Scrollbar kustom */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen relative selection:bg-blue-500 selection:text-white flex flex-col">
+
+    <!-- Background Elements -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 py-16 flex-grow">
+        
+        <!-- Header -->
+        <div class="text-center mb-24 animate-fade-down" style="animation-delay: 0.2s;">
+            <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-white">
+                DAFTAR HARGA & PAKET
+            </h1>
+            <p class="text-gray-400 text-lg font-light">
+                Solusi Digital Terbaik untuk Bisnis Anda
+            </p>
+        </div>
+
+        <!-- Grid Pricing Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 items-center">
+
+            <!-- 1. PAKET STARTER (HIJAU) -->
+            <div class="animate-fade-down group relative h-full" style="animation-delay: 0.5s;">
+                <div class="rounded-2xl p-[2px] bg-gradient-to-br from-green-400 to-emerald-700 transition-all duration-500 transform hover:-translate-y-2 hover:scale-105 hover:shadow-[0_0_30px_rgba(16,185,129,0.4)] h-full">
+                    <div class="flex flex-col h-full bg-black/80 backdrop-blur-xl rounded-2xl p-6">
+                        <div class="mb-4 text-center">
+                            <h3 class="text-2xl font-bold text-green-400 mb-2">PAKET STARTER</h3>
+                            <p class="text-xs text-gray-400 font-semibold uppercase tracking-wide">Pilihan Hemat untuk Landing Page</p>
+                        </div>
+                        <div class="mb-6 pb-4 border-b border-green-500/30 text-center">
+                            <span class="text-3xl font-bold text-white">Rp 200.000,-</span>
+                        </div>
+                        <ul class="space-y-4 mb-8 flex-1 text-sm text-gray-300">
+                            <li class="flex items-start"><span class="mr-2 text-green-500">✅</span> Desain 1 Halaman Panjang (Landing Page)</li>
+                            <li class="flex items-start"><span class="mr-2 text-green-500">✅</span> Custom Warna & Tata Letak Sesuai Brand</li>
+                            <li class="flex items-start"><span class="mr-2 text-green-500">✅</span> Tombol Kontak Otomatis</li>
+                            <li class="flex items-start"><span class="mr-2 text-green-500">✅</span> Hosting Super Cepat (Gratis Selamanya)</li>
+                            <li class="flex items-start"><span class="mr-2 text-green-500">✅</span> Gratis Subdomain (vercel.app)</li>
+                        </ul>
+                        
+                        <!-- TOMBOL WA STARTER -->
+                        <a href="https://wa.me/628XXXXXXXXXX?text=Halo%20DigiMedia,%20saya%20tertarik%20order%20Paket%20Starter%20(Rp%20200k)" target="_blank" class="w-full py-3 rounded-lg bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white shadow-lg transition font-semibold text-center text-sm mt-auto flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+                            Pesan Sekarang
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. PAKET BUSINESS (TENGAH - BIRU) -->
+            <div class="animate-fade-down relative z-20 md:scale-110 h-full group" style="animation-delay: 0.7s;">
+                <!-- 
+                   ANIMASI DISAMAKAN DENGAN CONTOH ANDA:
+                   transition-all duration-500 transform hover:-translate-y-2 hover:scale-105 
+                -->
+                <div class="rounded-2xl p-[2px] bg-gradient-to-br from-blue-400 to-indigo-700 shadow-[0_0_60px_rgba(59,130,246,0.5)] transition-all duration-500 transform hover:-translate-y-2 hover:scale-105 hover:shadow-[0_0_80px_rgba(59,130,246,0.8)] h-full">
+                    
+                    <!-- LABEL BEST SELLER -->
+                    <div class="absolute -top-4 left-0 right-0 flex justify-center z-30">
+                        <span class="bg-gradient-to-r from-blue-600 to-indigo-600 border border-blue-300 text-white text-xs font-bold px-6 py-1.5 rounded-full shadow-lg tracking-wider animate-pulse">
+                            🔥 BEST SELLER
+                        </span>
+                    </div>
+                    
+                    <div class="flex flex-col h-full bg-black/90 backdrop-blur-xl rounded-2xl p-8">
+                        <div class="mb-4 pt-2 text-center">
+                            <h3 class="text-3xl font-bold text-blue-300 mb-2">PAKET BUSINESS</h3>
+                            <p class="text-sm text-blue-100 font-semibold uppercase tracking-wide">UMKM & Company Profile</p>
+                        </div>
+                        <div class="mb-6 pb-4 border-b border-blue-500/30 text-center">
+                            <span class="text-4xl font-bold text-white">Rp 450.000,-</span>
+                        </div>
+                        <ul class="space-y-4 mb-8 flex-1 text-sm text-gray-200">
+                            <li class="flex items-start"><span class="mr-2 text-blue-400">✅</span> Design Hingga 3 Halaman (Home, About, Contact)</li>
+                            <li class="flex items-start"><span class="mr-2 text-blue-400">✅</span> Custom Warna & Tata Letak Sesuai Brand</li>
+                            <li class="flex items-start"><span class="mr-2 text-blue-400">✅</span> Desain Premium & Animasi Ringan</li>
+                            <li class="flex items-start"><span class="mr-2 text-blue-400">✅</span> Fitur Galeri Foto & Testimoni Slider</li>
+                            <li class="flex items-start"><span class="mr-2 text-blue-400">✅</span> Hosting Super Cepat (Gratis Selamanya)</li>
+                            <li class="flex items-start"><span class="mr-2 text-blue-400">✅</span> <b>Gratis Domain (web.id)</b></li>
+                        </ul>
+                        
+                        <!-- TOMBOL WA BUSINESS -->
+                        <a href="https://wa.me/628XXXXXXXXXX?text=Halo%20DigiMedia,%20saya%20tertarik%20order%20Paket%20Business%20(Rp%20450k)" target="_blank" class="w-full py-4 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg transition font-bold text-center text-base mt-auto flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+                            Pesan Sekarang
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. PAKET CUSTOM PRO (KANAN - UNGU) -->
+            <div class="animate-fade-down group relative h-full" style="animation-delay: 0.9s;">
+                <div class="rounded-2xl p-[2px] bg-gradient-to-br from-purple-400 to-fuchsia-700 transition-all duration-500 transform hover:-translate-y-2 hover:scale-105 hover:shadow-[0_0_30px_rgba(168,85,247,0.4)] h-full">
+                    <div class="flex flex-col h-full bg-black/80 backdrop-blur-xl rounded-2xl p-6">
+                        <div class="mb-4 text-center">
+                            <h3 class="text-2xl font-bold text-purple-300 mb-2">PAKET CUSTOM PRO</h3>
+                            <p class="text-xs text-gray-400 font-semibold uppercase tracking-wide">Paket Sultan: Fitur Lengkap & Bebas Request</p>
+                        </div>
+                        <div class="mb-6 pb-4 border-b border-purple-500/30 text-center">
+                            <span class="text-3xl font-bold text-white">Rp 850.000,-</span>
+                        </div>
+                        <ul class="space-y-4 mb-8 flex-1 text-sm text-gray-300">
+                            <li class="flex items-start"><span class="mr-2 text-purple-400">✅</span> Design Hingga 5 Halaman</li>
+                            <li class="flex items-start"><span class="mr-2 text-purple-400">✅</span> Desain Bebas Full Request (Bisa Tiru Web Lain)</li>
+                            <li class="flex items-start"><span class="mr-2 text-purple-400">✅</span> Bisa Request Animasi</li>
+                            <li class="flex items-start"><span class="mr-2 text-purple-400">✅</span> Fitur Khusus Order (WA/Email) + Maps</li>
+                            <li class="flex items-start"><span class="mr-2 text-purple-400">✅</span> Gratis Copywriting Text</li>
+                            <li class="flex items-start"><span class="mr-2 text-purple-400">✅</span> Gratis Maintenance 1 Bulan</li>
+                            <li class="flex items-start"><span class="mr-2 text-purple-400">✅</span> Gratis Domain Khusus</li>
+                            <li class="flex items-start"><span class="mr-2 text-purple-400">✅</span> Hosting Super Cepat (Gratis Selamanya)</li>
+                        </ul>
+                        
+                        <!-- TOMBOL WA CUSTOM -->
+                        <a href="https://wa.me/628XXXXXXXXXX?text=Halo%20DigiMedia,%20saya%20tertarik%20order%20Paket%20Custom%20Pro%20(Rp%20850k)" target="_blank" class="w-full py-3 rounded-lg bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white shadow-lg transition font-semibold text-center text-sm mt-auto flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+                            Pesan Sekarang
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Section: Kenapa Harus Order -->
+        <div class="animate-fade-down mt-24 mb-12" style="animation-delay: 1.2s;">
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-8 backdrop-blur-md text-center transition-transform duration-500 hover:scale-[1.02]">
+                <h3 class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 to-amber-500 mb-6">
+                    🔥 KENAPA HARUS ORDER DI SINI?
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 text-sm md:text-base text-gray-200">
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="text-2xl">💎</span>
+                        <p>Tanpa Biaya Bulanan<br><span class="text-xs text-gray-400">(Bayar sekali, aktif selamanya!)</span></p>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="text-2xl">💎</span>
+                        <p>Konsultasi Gratis & Santai</p>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="text-2xl">💎</span>
+                        <p>Pengerjaan Kilat & Rapi</p>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="text-2xl">💎</span>
+                        <p>Revisi Maksimal 5x</p>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="text-2xl">💎</span>
+                        <p>Garansi & Support sampai web sesuai keinginan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Notes & CTA -->
+        <div class="animate-fade-down max-w-4xl mx-auto text-center space-y-8" style="animation-delay: 1.5s;">
+            <div class="bg-black/40 border border-white/5 rounded-xl p-6 transition-transform duration-500 hover:scale-[1.02]">
+                <h4 class="text-white font-semibold mb-3 flex items-center justify-center gap-2">
+                    📢 Catatan Penting:
+                </h4>
+                <div class="text-gray-400 text-sm space-y-1">
+                    <p>Estimasi waktu pengerjaan menyesuaikan brief.</p>
+                    <p>Proses pengerjaan dimulai setelah pembayaran.</p>
+                </div>
+            </div>
+            
+            <div class="text-center py-6">
+                <p class="text-xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-white to-purple-300 animate-pulse">
+                    TUNGGU APALAGI? YUK ONLINE-KAN BISNISMU SEKARANG!
+                </p>
+            </div>
+
+            <!-- Tombol Kembali -->
+            <div class="animate-fade-down mt-4" style="animation-delay: 1.8s;">
+                <a href="index.html" class="group inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors duration-200 text-sm px-6 py-2 rounded-full border border-transparent hover:border-white/20 hover:bg-white/5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    Kembali ke Beranda
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Copyright Footer -->
+    <footer class="animate-fade-down relative z-10 w-full bg-black/80 border-t border-white/10 py-6 text-center backdrop-blur-md mt-10" style="animation-delay: 2.0s;">
+        <p class="text-gray-500 text-xs md:text-sm">
+            &copy; 2024 DigiMedia Studio. All Rights Reserved.
+        </p>
+    </footer>
+
+</body>
+</html>
